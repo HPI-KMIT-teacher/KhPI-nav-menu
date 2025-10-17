@@ -1,0 +1,123 @@
+nav {
+  background: #f2f2f2;
+  font-family: Arial, sans-serif;
+  text-wrap: nowrap;
+}
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* .top-level-list {
+  display: flex;
+  flex-direction: row;
+} */
+nav > div > ul {
+  display: flex;
+  flex-direction: row;
+}
+nav ul ul,
+nav ul ul ul {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  background: #a7201f;
+  min-width: 200px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+nav li {
+  position: relative;
+}
+
+nav > div > ul > li > a {
+  color: #222222;
+  text-decoration: none;
+  padding: 12px 24px;
+  display: block;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+nav ul ul li a,
+nav ul ul ul li a {
+  color: #fff;
+  padding: 8px 20px;
+  display: block;
+  font-size: 0.9em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+nav ul ul li a:hover,
+nav ul ul ul li a:hover {
+  background: #880c0c;
+}
+
+nav li[aria-haspopup='true'] > a::after {
+  color: #f2f2f2;
+  content: '>';
+  padding-left: 6px;
+}
+
+/* .hide-arrow::after {
+  content: '';
+} */
+
+nav li[aria-haspopup='true']:hover {
+  background-color: #880c0c;
+  color: #fff;
+}
+nav li[aria-haspopup='true']:hover > a {
+  color: #fff;
+}
+
+nav li[aria-haspopup='true']:hover > ul,
+nav li[aria-haspopup='true']:focus-within > ul {
+  display: flex;
+  /* background-color: aquamarine; */
+}
+nav ul ul ul {
+  left: 100%;
+  top: 0;
+}
+nav a[aria-current='page'] {
+  background: #880c0c;
+  color: #fff;
+}
+
+/* Мобільна версія: вертикальне меню завжди видимо */
+@media (max-width: 1099px) {
+  nav > div > ul {
+    flex-direction: column;
+    width: 100%;
+  }
+  nav > div > ul > li > a {
+    border-bottom: 1px solid #b83d3d;
+    padding: 14px 22px;
+  }
+  nav ul ul,
+  nav ul ul ul {
+    position: static;
+    box-shadow: none;
+    min-width: 100%;
+    border-radius: 0;
+  }
+  nav li[aria-haspopup='true']:hover > ul,
+  nav li[aria-haspopup='true']:focus-within > ul,
+  nav li[aria-haspopup='true'].expanded > ul {
+    display: flex;
+  }
+}
+
+/* Десктопна версія: горизонтальне меню */
+@media (min-width: 1100px) {
+  nav > div > ul {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+}
